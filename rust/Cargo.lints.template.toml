@@ -1,0 +1,28 @@
+# Append to Cargo.toml (or [workspace.lints]) to enforce deterministic Rust rules at 0 prompt tokens.
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+todo = "deny"
+
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+cast_precision_loss = "warn"
+float_cmp = "deny"
+
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+mutex_atomic = "deny"
+let_underscore_future = "deny"
+let_underscore_lock = "deny"
+
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+undocumented_unsafe_blocks = "deny"
