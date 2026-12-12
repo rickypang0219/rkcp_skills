@@ -9,6 +9,8 @@ Personal Claude skills. One folder per skill, each with a `SKILL.md`.
 | `first-principles` | Rebuild from fundamentals instead of convention |
 | `learn-while-shipping` | Tech Lead + Fast Implementer, keep >80% codebase ownership |
 | `mock-skill` | Learn a doc/system/paper in small layers with mocks and PoCs |
+| `python` | Python work: read `python/rules.toml` (ruff, pyrefly, Polars, logger) |
+| `rust` | Rust work: read `rust/rules.toml` (clippy, test, anneal, concurrency) |
 
 ## Use with Claude Code
 

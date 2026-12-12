@@ -1,0 +1,43 @@
+# Agent coding policy for Python. Prefer this file over prose markdown.
+
+[meta]
+language = "python"
+id = "python"
+version = 1
+
+[toolchain]
+linter = "ruff"
+type_checker = "pyrefly"
+run_on = "every_change"
+
+[libraries.data_analysis]
+require = ["polars", "pyarrow"]
+forbid = ["pandas"]
+
+[libraries.io]
+low_level = ["websockets"]
+
+[types]
+# Rust-like Option / Result for readability and predictable control flow
+option_result = true
+strong_typing = true
+
+[style]
+code_volume = "minimal"
+comments = "minimal"
+function_naming = "action_verb"
+logging = "logger"
+forbid_print = true
+
+[tests]
+# Unit tests assert public API surface. Do not rewrite them to match
+# internal refactors if existing API-exposure tests still pass.
+preserve_api_surface_tests = true
+modify_tests_for_internal_changes = false
+
+[checks]
+commands = [
+  "ruff check .",
+  "ruff format --check .",
+  "pyrefly check",
+]
