@@ -1,27 +1,29 @@
 # rkcp_skills
 
-Personal coding & thinking skills. One folder per skill, each with a `SKILL.md`.
+Personal coding & thinking skills. One folder per skill, each with a compact `SKILL.md`.
 
 | Skill | When |
 |---|---|
-| `minimal-effort` | Any coding/design/decision task: simplest thing that runs, ship first |
-| `fail-fast` | Stuck, over-planning, or just failed: smallest fast experiment |
-| `first-principles` | Rebuild from fundamentals instead of convention |
-| `learn-while-shipping` | Tech Lead + Fast Implementer, keep >80% codebase ownership |
-| `mock-skill` | Learn a doc/system/paper in small layers with mocks and PoCs |
-| `python` | Python work: inline TOML policy + `pyproject.template.toml` (ruff, pyrefly, Polars) |
-| `rust` | Rust work: inline TOML policy + `Cargo.lints.template.toml` (clippy, test, concurrency, anneal) |
+| `minimal-effort` | Default baseline: simplest runnable solution, YAGNI, smallest diff |
+| `fail-fast` | Stuck, over-planning, or just failed: smallest ≤30 min experiment |
+| `first-principles` | Rebuild from physics/math/cost fundamentals instead of convention |
+| `learn-while-shipping` | Gated Tech Lead + Fast Implementer workflow (>80% ownership) |
+| `mock-skill` | Learn docs/systems/papers 1 layer at a time with mocks & tiny PoCs |
+| `python` | `.py` work: inline TOML policy + `pyproject.template.toml` (ruff, pyrefly, Polars) |
+| `rust` | `.rs` work: inline TOML policy + `Cargo.lints.template.toml` (clippy, test, concurrency, anneal) |
 
-## Use with Claude Code / Codex / AGY / Grok Build
+## Symlink for Codex / Grok Build (Desktop & TUI) / AGY
 
-```sh
-git clone https://github.com/rickypang0219/rkcp_skills ~/code/rkcp_skills
-for target in ~/.claude/skills ~/.agents/skills ~/.gemini/config/skills ~/.grok/skills; do
-  mkdir -p "$target"
-  for d in ~/code/rkcp_skills/*/; do ln -sfn "$d" "$target/"; done
+```zsh
+REPO="$HOME/code/rkcp_skills"
+mkdir -p "$HOME/.agents/skills" "$HOME/.gemini/config/skills"
+for d in "$REPO"/*/; do
+  [ -f "${d}SKILL.md" ] || continue
+  name="$(basename "$d")"
+  ln -sfn "$d" "$HOME/.agents/skills/$name"
+  ln -sfn "$d" "$HOME/.gemini/config/skills/$name"
 done
 ```
 
-## Use with claude.ai
-
-Upload the skill folder (zipped) via the Skills section in Settings. Re-upload after edits — the repo does not sync there automatically.
+- **Claude Code:** also symlink into `~/.claude/skills/`.
+- **Grok Build Cloud Agents Sync:** also symlink into `~/.cursor/skills/`.
