@@ -1,6 +1,6 @@
 ---
 name: "rust"
-description: "Rust coding policy: clippy+test every change, strong domain types, concurrency gates, optional cargo-anneal."
+description: "Rust coding policy: clippy+test every change, strong domain types, concurrency gates, optional cargo-anneal. Use when editing .rs files; do not use for Python or docs."
 ---
 
 Apply every rule below. Deterministic lint rules live in project `Cargo.toml` (`[lints]`) and `clippy.toml`; if missing, copy from `Cargo.lints.template.toml` and `clippy.template.toml` in this folder.
@@ -11,7 +11,7 @@ typing = "domain newtypes/enums over primitives; prefer types over comments"
 code = "minimal; minimal comments"
 
 [anti_cheat]
-forbid = ["#[allow(clippy::...)] without #[expect(..., reason = \"...\")]"]
+forbid = ['#[allow(clippy::...)] without #[expect(..., reason = "...")]']
 
 [concurrency]
 triggers = ["std::thread", "tokio", "rayon", "crossbeam", "parking_lot", "Atomic", "Mutex", "RwLock", "mpsc"]

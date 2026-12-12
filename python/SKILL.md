@@ -1,6 +1,6 @@
 ---
 name: "python"
-description: "Python coding policy: Polars+pyarrow, websockets, strict typing, Option/Result, ruff+pyrefly gates, logger, preserve API tests."
+description: "Python coding policy: Polars+pyarrow, websockets, strict typing, Option/Result, ruff+pyrefly gates, logger, preserve API tests. Use when editing .py files; do not use for Rust or docs."
 ---
 
 Apply every rule below. Deterministic lint/type rules live in project `pyproject.toml`; if missing, copy `pyproject.template.toml` from this folder first.

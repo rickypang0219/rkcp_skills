@@ -1,6 +1,6 @@
 # rkcp_skills
 
-Personal Claude skills. One folder per skill, each with a `SKILL.md`.
+Personal coding & thinking skills. One folder per skill, each with a `SKILL.md`.
 
 | Skill | When |
 |---|---|
@@ -12,12 +12,14 @@ Personal Claude skills. One folder per skill, each with a `SKILL.md`.
 | `python` | Python work: inline TOML policy + `pyproject.template.toml` (ruff, pyrefly, Polars) |
 | `rust` | Rust work: inline TOML policy + `Cargo.lints.template.toml` (clippy, test, concurrency, anneal) |
 
-## Use with Claude Code
+## Use with Claude Code / Codex / AGY / Grok Build
 
 ```sh
 git clone https://github.com/rickypang0219/rkcp_skills ~/code/rkcp_skills
-mkdir -p ~/.claude/skills
-for d in ~/code/rkcp_skills/*/; do ln -s "$d" ~/.claude/skills/; done
+for target in ~/.claude/skills ~/.agents/skills ~/.gemini/config/skills ~/.grok/skills; do
+  mkdir -p "$target"
+  for d in ~/code/rkcp_skills/*/; do ln -sfn "$d" "$target/"; done
+done
 ```
 
 ## Use with claude.ai
